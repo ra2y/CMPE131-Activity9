@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Your dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+
+<section>
+  <h2>Upcoming trips</h2>
+  {% if bookings %}
+    <ul class="list">
+      {% for b in bookings %}
+        <li class="list-row">
+          <img class="thumb" src="{{ b.listing.img }}" alt="{{ b.listing.title }}">
+          <div class="list-col">
+            <strong>{{ b.listing.title }}</strong>
+            <span class="muted">{{ b.listing.location }}</span>
+            <span>{{ b.check_in }} → {{ b.check_out }}</span>
+          </div>
+          <span class="badge">{{ b.status }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No upcoming trips yet.</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Saved places</h2>
+  <div class="grid">
+    {% for l in saved %}
+      <a class="card" href="{{ url_for('listing_detail', listing_id=l.id) }}">
+        <img src="{{ l.img }}" alt="{{ l.title }}">
+        <div class="card-body">
+          <h3>{{ l.title }}</h3>
+          <p class="muted">{{ l.location }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

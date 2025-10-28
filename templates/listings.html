@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Explore stays{% endblock %}
+{% block content %}
+<h1>Explore stays</h1>
+<form action="{{ url_for('listings') }}" class="search-inline">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search by title or location">
+  <button class="btn" type="submit">Filter</button>
+</form>
+{% if listings %}
+  <div class="grid">
+    {% for l in listings %}
+      <a class="card" href="{{ url_for('listing_detail', listing_id=l.id) }}">
+        <img src="{{ l.img }}" alt="{{ l.title }}">
+        <div class="card-body">
+          <h3>{{ l.title }}</h3>
+          <p class="muted">{{ l.location }} · ★ {{ l.rating }}</p>
+          <p>{{ l.beds }} beds · {{ l.baths }} bath</p>
+          <p class="price">${{ l.price }} <span class="muted">night</span></p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No results. Try a different search.</p>
+{% endif %}
+{% endblock %}

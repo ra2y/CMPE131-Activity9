@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.title }}{% endblock %}
+{% block content %}
+<div class="detail">
+  <img class="detail-hero" src="{{ listing.img }}" alt="{{ listing.title }}">
+  <div class="detail-body">
+    <h1>{{ listing.title }}</h1>
+    <p class="muted">{{ listing.location }} · ★ {{ listing.rating }}</p>
+    <p>{{ listing.desc }}</p>
+
+    <div class="detail-sidebar">
+      <div class="price-box">
+        <div class="price">${{ listing.price }} <span class="muted">night</span></div>
+        <form class="book-form" onsubmit="alert('Prototype only. Imagine a booking flow here!'); return false;">
+          <label>Check-in
+            <input type="date" required>
+          </label>
+          <label>Check-out
+            <input type="date" required>
+          </label>
+          <label>Guests
+            <input type="number" min="1" value="2">
+          </label>
+          <button class="btn btn-primary" type="submit">Request to book</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

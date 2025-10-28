@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Staybnb — Find your next stay{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Your next great stay</h1>
+    <p>Explore unique homes and experiences, from cozy cabins to beachfront bungalows.</p>
+    <form action="{{ url_for('listings') }}" class="search-bar">
+      <input type="text" name="q" placeholder="Try 'San Francisco' or 'beach'">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<section>
+  <h2>Featured</h2>
+  <div class="grid">
+    {% for l in listings %}
+      <a class="card" href="{{ url_for('listing_detail', listing_id=l.id) }}">
+        <img src="{{ l.img }}" alt="{{ l.title }}">
+        <div class="card-body">
+          <h3>{{ l.title }}</h3>
+          <p class="muted">{{ l.location }}</p>
+          <p class="price">${{ l.price }} <span class="muted">night</span></p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
